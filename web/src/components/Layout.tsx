@@ -70,7 +70,7 @@ function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
           <button type="button" className="btn px-4" onClick={open} aria-haspopup="dialog">
             <Accessibility aria-hidden="true" size={20} />
             <span>Accessibility</span>
@@ -95,10 +95,23 @@ function SiteHeader() {
             <li><NavLink to="/workspace" className={navClass}>Documents</NavLink></li>
             <li><NavLink to="/extension" className={navClass}>Extension</NavLink></li>
             <li><NavLink to="/settings" className={navClass}>Settings</NavLink></li>
+            <li><MobileAccount /></li>
           </ul>
         </nav>
       </div>
     </header>
+  );
+}
+
+/** Sign in or out inside the phone menu: the header buttons for this are hidden on narrow screens. */
+function MobileAccount() {
+  const { user, signOut, configured } = useAuth();
+  if (!configured) return null;
+  if (!user) return <Link to="/login" className={link}>Sign in</Link>;
+  return (
+    <button type="button" className={`${link} w-full text-left`} onClick={() => void signOut()}>
+      Sign out ({user.email})
+    </button>
   );
 }
 

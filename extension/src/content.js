@@ -161,7 +161,7 @@ ul.imgs button { width:100%; text-align:left; }
     host = h('div', { id: 'sense-extension-root' });
     root = host.attachShadow({ mode: 'open' });
     statusEl = h('div', { class: 'sr-status', role: 'status', 'aria-live': 'polite' });
-    bodyEl = h('div', { class: 'content' });
+    bodyEl = h('div', { class: 'content', tabindex: '0', role: 'region', 'aria-label': 'SENSE content' });
     audio = buildAudioBar();
     const closeBtn = h('button', { type: 'button', 'aria-label': 'Close SENSE', onclick: closePanel, text: 'Close' });
     panel = h(
@@ -317,7 +317,7 @@ ul.imgs button { width:100%; text-align:left; }
     bodyEl.replaceChildren(
       h('h3', { text: 'Selected text' }),
       h('p', { class: 'note', text: `${text.length.toLocaleString()} characters selected.` + (cutOff ? ` Only the first ${MAX_CHUNKS * MAX_CHUNK} characters are used.` : '') }),
-      h('div', { class: 'excerpt', text: preview }),
+      h('div', { class: 'excerpt', tabindex: '0', role: 'region', 'aria-label': 'Selected text', text: preview }),
       styleControls(),
       h(
         'div',

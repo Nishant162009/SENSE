@@ -39,6 +39,8 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { @apply bg-bg text-ink font-sans antialiased; }
+  /* Fieldsets default to min-width: min-content, which pushes the page sideways at large text sizes. */
+  fieldset { min-width: 0; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   /* Sections that sit on navy keep a visible ring. */
   .on-navy { --focus: #f6e7a8; }
@@ -61,6 +63,7 @@
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-ctl bg-transparent px-5 py-2 font-medium text-ink no-underline transition duration-200 hover:-translate-y-px hover:bg-tint disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
   }
+  .btn { max-width: 100%; text-align: center; }
   .btn-primary { @apply border-accent bg-accent text-accent-ink hover:bg-accent; }
   .btn-primary:hover { box-shadow: var(--shadow); }
   .btn-quiet { @apply border-transparent bg-transparent underline underline-offset-4 hover:bg-tint; }

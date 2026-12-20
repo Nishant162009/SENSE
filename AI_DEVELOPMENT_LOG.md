@@ -284,3 +284,20 @@ Testing performed (by Claude, in its sandbox): `render.yaml` parses; the server 
 Testing NOT performed: an actual deployment on Render (so build commands, the single-page-app rewrite rule and environment prompts are unconfirmed); the real Adaption service; behaviour behind Render's proxy (the rate limit's use of the visitor address); the extension against a public server.
 Known limitations: The daily cap and the rate limit are in memory and reset when the free server sleeps, so they do not guarantee a spending limit. The free server needs about a minute to wake after 15 idle minutes. The extension cannot be used when `REQUIRE_AUTH=true`.
 Next steps: Deploy, run the checks in DEPLOY.md section 5, record the public link here, and watch the Adaption balance.
+
+## Development Entry: Deep debug pass
+
+Date: 2026-12-20
+Phase: Post-Phase 8 debugging before deployment
+AI tools used: Claude (Sonnet 5.5) in the Claude Code environment. No Adaption API calls were made (mock AI server only), so no credits were used.
+Development activity: Read the server code and ran route tests (CORS, rate limit, sign-in gate with a mock Supabase). Ran a 46-check browser test in Chromium (permission dialog, PDF/DOCX/image/bad files, server down, daily cap, axe on 9 pages in default, dark and high-contrast themes). Measured sideways overflow at 320, 375, 768 and 1280 px with 100% and 175% text. Re-ran the 51-check extension suite including its axe scans.
+Bugs found and fixed:
+1. Server: a trailing slash in ALLOWED_ORIGINS (easy to type in the Render dashboard) never matched, so the website's own requests were refused. Now stripped.
+2. Web: several 12-column home-page grids overflowed the screen at the 175% text size (rem gaps use up the width). Replaced with two- and three-column templates.
+3. Web: header buttons, fieldsets, buttons and long URLs on the Extension page pushed the page sideways at large text sizes on phones. Fixed with wrapping and min-width rules.
+4. Web: Sign in and Sign out were hidden on phones (no place in the phone menu). Added them to the phone menu.
+5. Extension panel: scrollable areas could not be reached with the keyboard (axe: scrollable-region-focusable, two failures). They are now focusable regions with labels.
+6. Deployment: VITE_API_BASE_URL and SENSE_SERVER_URL typed without https:// or with a trailing slash broke the site or the build; both are now corrected automatically. The extension download now also rewrites the default server address shown in the popup's help text.
+Testing performed (by Claude, sandbox, mocked AI): results as above; final run 46/46 web, 51/51 extension, server tests as listed. Only remaining overflow: at 320 px wide with the largest text size, the home page overflows by 7 px and three profile cards on Settings by 28 px.
+Testing NOT performed: live Adaption model; the extension loaded in real Chrome; the Render deployment itself; Supabase sign-in against a real project; screen readers; real audio.
+Human decisions: Team lead asked for a deep debug and fixes.

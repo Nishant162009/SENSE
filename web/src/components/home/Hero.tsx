@@ -5,8 +5,8 @@ import HeroScene from './HeroScene';
 export default function Hero() {
   return (
     <section aria-labelledby="hero-h" className="relative overflow-hidden">
-      <div className="wrap grid items-center gap-10 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-6 lg:pb-24 lg:pt-20">
-        <div className="lg:col-span-7">
+      <div className="wrap grid items-center gap-10 pb-16 pt-12 sm:pt-16 lg:grid-cols-[7fr_5fr] lg:gap-6 lg:pb-24 lg:pt-20">
+        <div className="min-w-0">
           <p className="eyebrow">AI accessibility companion</p>
           <h1
             id="hero-h"
@@ -28,7 +28,7 @@ export default function Hero() {
             <Link to={{ pathname: '/', hash: '#explore' }} className="font-medium">See what SENSE can do</Link>
           </div>
         </div>
-        <div className="lg:col-span-5 lg:-mr-6 lg:mt-6">
+        <div className="min-w-0 lg:-mr-6 lg:mt-6">
           <HeroScene />
         </div>
       </div>

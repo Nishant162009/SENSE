@@ -35,7 +35,7 @@ export default function ExtensionPage() {
 
   return (
     <div className="wrap py-12">
-      <div className="max-w-prose">
+      <div className="max-w-prose [overflow-wrap:anywhere]">
         <h1 tabIndex={-1} className="display text-5xl">Browser extension</h1>
         <p className="mt-3 text-muted">
           The SENSE extension explains, simplifies and reads aloud the text and images you choose on a web page. It runs only when you ask, and only on the page you use it on.

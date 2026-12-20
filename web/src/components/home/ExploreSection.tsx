@@ -101,43 +101,43 @@ export default function ExploreSection() {
         Four ways to make <span className="italic">sense</span> of things.
       </h2>
 
-      <div className="mt-16 grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="min-w-0 lg:col-span-5">
+      <div className="mt-16 grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div className="min-w-0">
           <Row n="01" title="Document Intelligence" cta={<Link to="/workspace">Open the workspace <Arrow /></Link>}>
             Add a PDF, Word or text file. Ask questions, summarize a section, simplify a hard paragraph or explain the difficult terms. Every answer keeps what your document says apart from what SENSE adds.
           </Row>
         </div>
-        <div className="min-w-0 lg:col-span-7"><DocumentSpecimen /></div>
+        <div className="min-w-0"><DocumentSpecimen /></div>
       </div>
 
-      <div className="mt-24 grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="min-w-0 order-2 lg:order-1 lg:col-span-6 lg:-ml-2"><VisualSpecimen /></div>
-        <div className="min-w-0 order-1 lg:order-2 lg:col-span-5 lg:col-start-8">
+      <div className="mt-24 grid items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
+        <div className="min-w-0 order-2 lg:order-1 lg:-ml-2"><VisualSpecimen /></div>
+        <div className="min-w-0 order-1 lg:order-2">
           <Row n="02" title="Visual Understanding" cta={<Link to={{ pathname: '/', hash: '#start' }}>Add an image <Arrow /></Link>}>
             Photos, diagrams and charts, described. SENSE says what is visible, reads the labels, explains what it likely means, and tells you what it is unsure about. Then keep asking.
           </Row>
         </div>
       </div>
 
-      <div className="mt-24 grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="min-w-0 lg:col-span-5 lg:col-start-2">
+      <div className="mt-24 grid items-end gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
+        <div className="min-w-0 lg:pl-[8%]">
           <Row n="03" title="Audio Experience" cta={<Link to="/settings">Choose your voice and speed <Arrow /></Link>}>
             Listen to documents, answers and image descriptions, with pause, skip and speed controls and a voice you pick. Prefer silence? Switch audio off completely.
           </Row>
         </div>
-        <div className="min-w-0 lg:col-span-6"><AudioSpecimen /></div>
+        <div className="min-w-0"><AudioSpecimen /></div>
       </div>
 
       <div className="mt-24 border-t border-ink pt-10">
-        <div className="grid items-end gap-6 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-2"><Numeral n="04" /></div>
-          <div className="min-w-0 lg:col-span-6">
+        <div className="grid items-end gap-6 lg:grid-cols-[2fr_6fr_4fr]">
+          <div className="min-w-0"><Numeral n="04" /></div>
+          <div className="min-w-0">
             <h3 className="display text-3xl leading-tight sm:text-4xl">Web Companion</h3>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
               Select text or an image on a web page and SENSE explains it, simplifies it or reads it aloud. Only when you ask, and only on that page.
             </p>
           </div>
-          <p className="font-medium lg:col-span-4 lg:text-right"><Link to={{ pathname: '/', hash: '#extension' }}>See the Chrome extension <Arrow /></Link></p>
+          <p className="font-medium lg:text-right"><Link to={{ pathname: '/', hash: '#extension' }}>See the Chrome extension <Arrow /></Link></p>
         </div>
       </div>
     </section>

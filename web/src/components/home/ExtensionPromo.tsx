@@ -37,8 +37,8 @@ function BrowserScene() {
 export default function ExtensionPromo() {
   return (
     <section id="extension" aria-labelledby="ext-h" className="band my-8 overflow-hidden lg:my-16">
-      <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-12 lg:py-24">
-        <div className="lg:col-span-6">
+      <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+        <div className="min-w-0">
           <p className="eyebrow muted">Chrome extension</p>
           <h2 id="ext-h" tabIndex={-1} className="display mt-3 text-[clamp(2rem,4.6vw,3.9rem)] leading-[1.04] focus:outline-none">
             Take SENSE with you across the <span className="italic">web.</span>
@@ -55,7 +55,7 @@ export default function ExtensionPromo() {
           </div>
           <p className="muted mt-5 max-w-md text-sm">For now it installs from the project folder in Chrome’s developer mode. The page has the steps.</p>
         </div>
-        <div className="lg:col-span-6"><BrowserScene /></div>
+        <div className="min-w-0"><BrowserScene /></div>
       </div>
     </section>
   );

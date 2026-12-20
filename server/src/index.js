@@ -13,7 +13,8 @@ app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 8787;
 const allowed = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
   .split(',')
-  .map((s) => s.trim())
+  // A browser's Origin never ends in a slash, so "https://site.onrender.com/" typed in the dashboard would never match. Strip it.
+  .map((s) => s.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 // Extension IDs allowed to call this server. When empty (development), any chrome-extension:// origin is accepted.
 const extensionIds = (process.env.ALLOWED_EXTENSION_IDS || '')

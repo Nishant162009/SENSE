@@ -15,7 +15,9 @@ if (!fs.existsSync(path.join(src, 'manifest.json'))) {
   process.exit(0);
 }
 
-const server = (process.env.SENSE_SERVER_URL || '').trim().replace(/\/+$/, '');
+let server = (process.env.SENSE_SERVER_URL || '').trim().replace(/\/+$/, '');
+// Forgive a missing scheme (for example sense-api.onrender.com): hosting dashboards make that easy to do.
+if (server && !/^https?:\/\//i.test(server)) server = `https://${server}`;
 if (server && !/^https?:\/\/[^\s/]+$/.test(server)) {
   console.error('pack-extension: SENSE_SERVER_URL must look like https://host (no path).');
   process.exit(1);
@@ -44,7 +46,7 @@ const zip = new AdmZip();
     if (e.isDirectory()) add(full, r);
     else {
       let buf = fs.readFileSync(full);
-      if (server && e.name.endsWith('.js')) buf = Buffer.from(buf.toString('utf8').replaceAll('http://localhost:8787', server));
+      if (server && (e.name.endsWith('.js') || e.name.endsWith('.html'))) buf = Buffer.from(buf.toString('utf8').replaceAll('http://localhost:8787', server));
       zip.addFile(r, buf);
     }
   }

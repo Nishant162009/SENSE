@@ -42,12 +42,12 @@ export default function StartSection() {
         </h2>
       </div>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="mt-12 grid gap-8 lg:grid-cols-[7fr_5fr]">
+        <div className="min-w-0">
           <UploadZone variant="hero" onFiles={add} onAdded={open} />
         </div>
 
-        <form onSubmit={ask} aria-labelledby="ask-h" className="rounded-[2rem] p-7 sm:p-9 lg:col-span-5 lg:mt-14" style={{ background: 'var(--sky-panel)' }}>
+        <form onSubmit={ask} aria-labelledby="ask-h" className="rounded-[2rem] p-7 sm:p-9 min-w-0 lg:mt-14" style={{ background: 'var(--sky-panel)' }}>
           <h3 id="ask-h" className="display text-3xl">Ask SENSE</h3>
           <p className="mt-2">
             {docs[0]
