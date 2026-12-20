@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA240L9qKqvi1WScVblgkse5AH1vF4JkNzOyxvg2dy9EsAtxDixRO5zTSJT2ZOij4M9b0Ar/vWu1BeroPrOvhanmlkOfOLVWxalkw2xXf+E0BOlWEIjy23ENGa1cH8N3zrdWAR+3VLIjom76lEGIRUCIt32f2WPjQFvEZwXokO22rLhlo8DGo8jvw90xQ2Ce+nk26JRX3SC3WXQHmOb35eCpkBWyKJZaAHsB59WJQ7ypLmlj+hJ7QJtC3iACQCt0azyCrr8cdfbZllG4wS5tG1T0dPcbmJmJqhkwtitC2GKPl+E5zivoBIYOEWFAr4EaCQ/Mh0DGh8215KAk8guS851wIDAQAB",
+  "name": "SENSE Accessibility Companion",
+  "description": "Explains, simplifies and reads aloud the text and images you choose on a webpage. Runs only when you ask.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "SENSE: explain selected text or an image",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "explain-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Open SENSE for the selected text"
+    },
+    "find-images": {
+      "suggested_key": {
+        "default": "Alt+Shift+I",
+        "mac": "Alt+Shift+I"
+      },
+      "description": "List the images on this page in SENSE"
+    }
+  }
+}

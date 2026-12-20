@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SENSE</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main>
+    <h1 id="title">SENSE</h1>
+    <p class="note">Select text or choose an image on the page. SENSE only reads what you choose, and only when you ask.</p>
+
+    <div id="error" role="alert" class="error" hidden></div>
+
+    <div class="stack">
+      <button type="button" id="btn-text" class="primary">Explain selected text</button>
+      <button type="button" id="btn-images">Find images on this page</button>
+    </div>
+    <p class="note">Shortcuts: Alt+Shift+S for selected text, Alt+Shift+I for images. You can change them at chrome://extensions/shortcuts. You can also right-click selected text or an image.</p>
+
+    <details>
+      <summary>Settings</summary>
+      <div class="stack">
+        <div>
+          <label for="mode">Explanation style</label>
+          <select id="mode">
+            <option value="simple">Simple</option>
+            <option value="detailed">Detailed</option>
+            <option value="steps">Step by step</option>
+          </select>
+        </div>
+        <div>
+          <label for="length">Answer length</label>
+          <select id="length">
+            <option value="short">Short</option>
+            <option value="medium">Medium</option>
+            <option value="long">Long</option>
+          </select>
+        </div>
+        <div>
+          <label for="rate">Reading speed</label>
+          <select id="rate">
+            <option value="0.75">0.75×</option>
+            <option value="1">1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <div>
+          <label for="textSize">Text size in the SENSE panel</label>
+          <select id="textSize">
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra large</option>
+          </select>
+        </div>
+        <div>
+          <label for="contrast">Contrast</label>
+          <select id="contrast">
+            <option value="normal">Standard</option>
+            <option value="high">High contrast</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" id="load-prefs">Load preferences from a SENSE file</button>
+          <input type="file" id="prefs-file" accept="application/json,.json" class="visually-hidden" tabindex="-1" aria-label="SENSE preferences file" />
+          <p class="note">Use the file saved from the Settings page of the SENSE web app. Only text size, contrast, explanation style, answer length and reading speed are used here.</p>
+        </div>
+        <div>
+          <label for="serverUrl">SENSE server address</label>
+          <input type="text" id="serverUrl" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="server-help" />
+          <p id="server-help" class="note">Where your SENSE server runs. The default is http://localhost:8787.</p>
+          <button type="button" id="test">Test connection</button>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Privacy and permissions</summary>
+      <ul class="note">
+        <li>activeTab: lets SENSE work on the tab you use it on, only after you ask.</li>
+        <li>scripting: adds the SENSE panel to that tab.</li>
+        <li>contextMenus: adds the right-click items.</li>
+        <li>storage: remembers your settings in this browser.</li>
+        <li>SENSE does not read your browsing history and does not run on pages you do not use it on. Only the selected text or the chosen image is sent to the SENSE server; the page address and title are not sent.</li>
+      </ul>
+    </details>
+    <p id="conn" class="note" role="status"></p>
+    <p id="prefs-status" class="note" role="status"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

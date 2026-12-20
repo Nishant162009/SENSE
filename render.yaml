@@ -1,0 +1,56 @@
+# Render Blueprint: one server (free web service) and one website (free static site).
+# Values marked "sync: false" are asked for when you create the Blueprint. Secrets are never stored in this file.
+services:
+  - type: web
+    name: sense-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADAPTION_API_KEY
+        sync: false
+      - key: ADAPTION_API_BASE_URL
+        value: https://api.prod.adaptionlabs.ai
+      - key: ADAPTION_MODEL
+        value: gemma-4-31b-it
+      - key: MAX_AI_CALLS_PER_DAY
+        value: "100"
+      - key: RATE_LIMIT_PER_10_MIN
+        value: "60"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ALLOWED_EXTENSION_IDS
+        value: hkkmilfedgdphelhmcaljmmcdomehace
+      - key: REQUIRE_AUTH
+        value: "false"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+
+  - type: web
+    name: sense-web
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: SENSE_SERVER_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
