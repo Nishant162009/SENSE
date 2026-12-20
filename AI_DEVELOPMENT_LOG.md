@@ -301,3 +301,17 @@ Bugs found and fixed:
 Testing performed (by Claude, sandbox, mocked AI): results as above; final run 46/46 web, 51/51 extension, server tests as listed. Only remaining overflow: at 320 px wide with the largest text size, the home page overflows by 7 px and three profile cards on Settings by 28 px.
 Testing NOT performed: live Adaption model; the extension loaded in real Chrome; the Render deployment itself; Supabase sign-in against a real project; screen readers; real audio.
 Human decisions: Team lead asked for a deep debug and fixes.
+
+## Development Entry (captions and hardening)
+
+Date: 2026-12-20 (time: to fill in)
+Phase: 9, live captions for deaf and hard-of-hearing users
+AI tools used: Claude (Sonnet 5.5) in the Claude chat app
+Development activity: Added a Live captions page (`/captions`): microphone speech turned into large on-screen text with interim results, auto-restart on silence, language choice, three caption sizes, full-screen view, transcript with times, copy, download as .txt and .srt, and Save to my documents so the transcript can be asked about, simplified or read aloud. Added a written caption of the sentence being read aloud in the audio bar, a Captions link in the menu, and updated the hearing profile and the accessibility statement.
+AI assistance: Claude wrote `web/src/pages/CaptionsPage.tsx` and `web/src/lib/captions.ts` and edited five existing files.
+Human decisions: Team lead asked for captions after the first review found that the project only helped people who are blind or have low vision. Chose the browser speech service so captions cost no AI credits.
+Testing performed (by Claude, in its sandbox): TypeScript check and production build pass. Caption helpers checked by hand (time formats, .srt output). In headless Chromium with simulated speech recognition: captions appeared, the transcript was recorded with times, the .srt downloaded correctly and Save to my documents added a text file.
+Testing NOT yet performed: real microphone and real speech service, Hindi and Marathi accuracy, full-screen on a projector, screen reader on the new page, Edge and Android Chrome. To fill in after you test.
+Problems encountered: Chrome ends speech recognition after silence, so captions would stop mid-lecture. Solution: restart automatically while the person wants captions on, and stop for good only on blocked microphone, no microphone, no network.
+Known limits: captions only hear the microphone; an uploaded audio or video file cannot be captioned directly.
+Next steps: Test on the deployed site with a real microphone and record the result here.

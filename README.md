@@ -3,7 +3,7 @@
 SENSE helps students who are blind or have low vision understand documents, images, and diagrams by listening and asking questions.
 Built for the ATLAS Hackathon 2026, track TC3 "Accessible Everything".
 
-**Status: all phases built (Phase 8 done). Still to verify by hand: the live Adaption model, the extension in real Chrome, real audio and screen readers.** See `DEMO_WORKFLOW.md`, `ARCHITECTURE.md`, `PITCH_SCRIPT.md`, `report/SENSE-Project-Report.pdf`. Sample files for a demo are in `demo/`. The web app reads text, PDF (with selectable text) and Word files, describes images and diagrams, answers questions, and reads aloud. The Chrome extension (`extension/`) explains, simplifies and reads aloud selected webpage text and describes images on a page. Scanned-PDF OCR is not built yet.
+**Status: all phases built (Phase 8 done). Still to verify by hand: the live Adaption model, the extension in real Chrome, real audio and screen readers.** See `DEMO_WORKFLOW.md`, `ARCHITECTURE.md`, `PITCH_SCRIPT.md`, `report/SENSE-Project-Report.pdf`. Sample files for a demo are in `demo/`. The web app reads text, PDF (with selectable text) and Word files, describes images and diagrams, answers questions, and reads aloud. The Chrome extension (`extension/`) explains, simplifies and reads aloud selected webpage text and describes images on a page. Live captions (`/captions`) turn speech heard by the microphone into large text with a downloadable transcript and .srt file. Scanned-PDF OCR is not built yet.
 
 ## Folder layout
 

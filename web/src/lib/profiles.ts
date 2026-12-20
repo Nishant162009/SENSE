@@ -34,7 +34,7 @@ export const PROFILES: Profile[] = [
     id: 'hearing',
     label: 'Hearing impairment',
     summary: 'No audio anywhere. Everything is text, short and simple.',
-    changes: ['All audio controls and Read aloud buttons are hidden', 'Short answers in simple words', 'Nothing ever plays sound'],
+    changes: ['All audio controls and Read aloud buttons are hidden', 'Short answers in simple words', 'Nothing ever plays sound', 'Live captions turn speech around you into large text (Captions in the menu)'],
     preset: { autoRead: false, mode: 'simple', length: 'short' },
   },
   {

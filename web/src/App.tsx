@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Landing from './pages/Landing';
 import Workspace from './pages/Workspace';
 import SettingsPage from './pages/SettingsPage';
+import CaptionsPage from './pages/CaptionsPage';
 import ExtensionPage from './pages/ExtensionPage';
 import LoginPage from './pages/LoginPage';
 import LegalPage from './pages/LegalPage';
@@ -15,6 +16,7 @@ export default function App() {
         <Route index element={<Landing />} />
         <Route path="workspace" element={<Workspace />} />
         <Route path="settings" element={<SettingsPage />} />
+        <Route path="captions" element={<CaptionsPage />} />
         <Route path="extension" element={<ExtensionPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="privacy" element={<LegalPage page="privacy" />} />

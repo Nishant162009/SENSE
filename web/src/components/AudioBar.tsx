@@ -6,7 +6,7 @@ import { useAudioUi } from '../hooks/useAudioUi';
 const RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
 export default function AudioBar() {
-  const { supported, status, label, part, totalParts, pause, resume, stop, next, previous } = useSpeech();
+  const { supported, status, label, currentText, part, totalParts, pause, resume, stop, next, previous } = useSpeech();
   const { settings, update } = useSettings();
   const { showAudioBar } = useAudioUi();
 
@@ -67,6 +67,10 @@ export default function AudioBar() {
         </div>
         <p className="min-w-0 flex-1 break-words text-muted">{statusText}</p>
       </div>
+      {!idle && currentText && (
+        // A written caption of the sentence being spoken. Hidden from screen readers, which are already hearing it.
+        <p aria-hidden="true" className="mx-auto mt-3 max-w-6xl break-words text-xl">{currentText}</p>
+      )}
     </section>
   );
 }

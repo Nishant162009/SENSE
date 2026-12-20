@@ -7,6 +7,8 @@ interface SpeechApi {
   supported: boolean;
   status: SpeechStatus;
   label: string;
+  /** The sentence being read right now, so it can also be shown as text. */
+  currentText: string;
   /** Which sentence-sized part is being read (1-based) and how many there are. */
   part: number;
   totalParts: number;
@@ -53,6 +55,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   const { settings } = useSettings();
   const [status, setStatus] = useState<SpeechStatus>('idle');
   const [label, setLabel] = useState('');
+  const [currentText, setCurrentText] = useState('');
   const [part, setPart] = useState(0);
   const [totalParts, setTotalParts] = useState(0);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -93,6 +96,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     if (supported) window.speechSynthesis.cancel();
     setStat('idle');
     setPart(0);
+    setCurrentText('');
   }, [supported, setStat]);
 
   /** Reads part i, then carries on to the next one. Any earlier playback is cancelled. */
@@ -106,11 +110,13 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
       if (i >= list.length) {
         setStat('idle');
         setPart(0);
+        setCurrentText('');
         return;
       }
       const at = Math.max(0, i);
       index.current = at;
       setPart(at + 1);
+      setCurrentText(list[at]);
       setStat('speaking');
       const u = new SpeechSynthesisUtterance(list[at]);
       u.rate = rateRef.current;
@@ -179,8 +185,8 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { if (supported) window.speechSynthesis.cancel(); }, [supported]);
 
   const api = useMemo(
-    () => ({ supported, status, label, part, totalParts, voices, speak, pause, resume, stop, next, previous }),
-    [supported, status, label, part, totalParts, voices, speak, pause, resume, stop, next, previous],
+    () => ({ supported, status, label, currentText, part, totalParts, voices, speak, pause, resume, stop, next, previous }),
+    [supported, status, label, currentText, part, totalParts, voices, speak, pause, resume, stop, next, previous],
   );
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

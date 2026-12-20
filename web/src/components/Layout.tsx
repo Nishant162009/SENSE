@@ -66,6 +66,7 @@ function SiteHeader() {
           <ul className="flex items-center">
             <li><Link to={{ pathname: '/', hash: '#explore' }} className={link}>Explore</Link></li>
             <li><NavLink to="/workspace" className={navClass}>Documents</NavLink></li>
+            <li><NavLink to="/captions" className={navClass}>Captions</NavLink></li>
             <li><NavLink to="/extension" className={navClass}>Extension</NavLink></li>
           </ul>
         </nav>
@@ -93,6 +94,7 @@ function SiteHeader() {
           <ul className="flex flex-col border-t border-line py-2">
             <li><Link to={{ pathname: '/', hash: '#explore' }} className={link}>Explore</Link></li>
             <li><NavLink to="/workspace" className={navClass}>Documents</NavLink></li>
+            <li><NavLink to="/captions" className={navClass}>Captions</NavLink></li>
             <li><NavLink to="/extension" className={navClass}>Extension</NavLink></li>
             <li><NavLink to="/settings" className={navClass}>Settings</NavLink></li>
             <li><MobileAccount /></li>
