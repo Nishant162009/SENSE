@@ -3,7 +3,7 @@
 // Nothing is injected into a page until the person asks (popup, shortcut or right-click menu).
 
 const DEFAULTS = {
-  serverUrl: 'http://localhost:8787',
+  serverUrl: 'https://sense-api-6o0r.onrender.com/',
   mode: 'simple',
   length: 'medium',
   rate: 1,

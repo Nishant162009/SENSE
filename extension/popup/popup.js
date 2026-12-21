@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const DEFAULTS = { serverUrl: 'http://localhost:8787', mode: 'simple', length: 'medium', rate: 1, textSize: 'normal', contrast: 'normal' };
+const DEFAULTS = { serverUrl: 'https://sense-api-6o0r.onrender.com/', mode: 'simple', length: 'medium', rate: 1, textSize: 'normal', contrast: 'normal' };
 const SCALE = { normal: 1, large: 1.25, xlarge: 1.5 };
 const FIELDS = ['mode', 'length', 'rate', 'textSize', 'contrast', 'serverUrl'];
 
